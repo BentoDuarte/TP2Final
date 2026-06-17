@@ -33,7 +33,7 @@
                 {% for produto in produtos.items %}
                 <tr>
                     <td class="fw-semibold">{{ produto.nome }}</td>
-                    <td><span class="badge text-bg-secondary">{{ produto.categoria }}</span></td>
+                    <td>{{ produto.categoria }}</td>
                     <td class="text-muted descricao-cell">{{ produto.descricao }}</td>
                     <td class="text-end fw-semibold">R$ {{ '%.2f'|format(produto.preco|float) }}</td>
                     <td class="text-end">
