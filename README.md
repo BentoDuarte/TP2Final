@@ -54,13 +54,3 @@ http://localhost:5000
 ```
 
 O banco SQLite `catalogo.db` será criado automaticamente na primeira execução.
-
-## Publicação no GitHub
-
-Depois de validar o projeto, publique com:
-
-```bash
-git add .
-git commit -m "Versão final do projeto"
-git push origin main
-```
