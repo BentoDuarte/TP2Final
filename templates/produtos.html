@@ -3,24 +3,11 @@
 {% block title %}Produtos | Catálogo de Produtos{% endblock %}
 
 {% block content %}
-<div class="hero-card mb-4">
-    <div class="row align-items-center g-3">
-        <div class="col-lg-8">
-            <p class="eyebrow mb-2">Sistema completo</p>
-            <h1 class="display-6 fw-bold mb-2">Gestão de produtos com busca e paginação</h1>
-            <p class="text-muted mb-0">Cadastre, edite, exclua e encontre produtos com uma interface preparada para apresentação final.</p>
-        </div>
-        <div class="col-lg-4 text-lg-end">
-            <a class="btn btn-primary btn-lg" href="{{ url_for('produto.novo_produto') }}">Cadastrar produto</a>
-        </div>
-    </div>
-</div>
 
 <div class="card glass-card border-0 shadow-sm mb-4">
     <div class="card-body">
         <form class="row g-3 align-items-end" method="get" action="{{ url_for('produto.lista_produtos') }}">
             <div class="col-md-9">
-                <label for="busca" class="form-label fw-semibold">Buscar produtos</label>
                 <input type="text" class="form-control form-control-lg" id="busca" name="busca" value="{{ busca }}" placeholder="Nome, categoria ou descrição">
             </div>
             <div class="col-md-3 d-grid">
