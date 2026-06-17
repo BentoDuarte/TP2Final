@@ -1,0 +1,78 @@
+:root {
+    --ink: #182235;
+    --accent: #1f6feb;
+    --soft: #f4f7fb;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(31, 111, 235, 0.16), transparent 30%),
+        linear-gradient(180deg, #f8fbff 0%, #eef3f9 100%);
+    color: var(--ink);
+}
+
+.nav-hero {
+    background: linear-gradient(135deg, #101828 0%, #1f6feb 100%);
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.18);
+}
+
+.hero-card,
+.glass-card,
+.card {
+    border-radius: 1.25rem;
+}
+
+.hero-card {
+    padding: 1.75rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(31, 111, 235, 0.08);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.table > :not(caption) > * > * {
+    padding: 1rem 1rem;
+}
+
+.descricao-cell {
+    max-width: 320px;
+}
+
+.form-control,
+.btn,
+.page-link {
+    border-radius: 0.9rem;
+}
+
+.form-control:focus {
+    border-color: rgba(31, 111, 235, 0.5);
+    box-shadow: 0 0 0 0.25rem rgba(31, 111, 235, 0.12);
+}
+
+.pagination .page-link {
+    color: var(--accent);
+}
+
+.pagination .active .page-link {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+    .hero-card {
+        padding: 1.25rem;
+    }
+
+    .descricao-cell {
+        max-width: 220px;
+    }
+}

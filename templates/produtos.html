@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Produtos | Catálogo de Produtos{% endblock %}
+
+{% block content %}
+<div class="hero-card mb-4">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <p class="eyebrow mb-2">Sistema completo</p>
+            <h1 class="display-6 fw-bold mb-2">Gestão de produtos com busca e paginação</h1>
+            <p class="text-muted mb-0">Cadastre, edite, exclua e encontre produtos com uma interface preparada para apresentação final.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('produto.novo_produto') }}">Cadastrar produto</a>
+        </div>
+    </div>
+</div>
+
+<div class="card glass-card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form class="row g-3 align-items-end" method="get" action="{{ url_for('produto.lista_produtos') }}">
+            <div class="col-md-9">
+                <label for="busca" class="form-label fw-semibold">Buscar produtos</label>
+                <input type="text" class="form-control form-control-lg" id="busca" name="busca" value="{{ busca }}" placeholder="Nome, categoria ou descrição">
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-dark btn-lg">Pesquisar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Descrição</th>
+                    <th class="text-end">Preço</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos.items %}
+                <tr>
+                    <td class="fw-semibold">{{ produto.nome }}</td>
+                    <td><span class="badge text-bg-secondary">{{ produto.categoria }}</span></td>
+                    <td class="text-muted descricao-cell">{{ produto.descricao }}</td>
+                    <td class="text-end fw-semibold">R$ {{ '%.2f'|format(produto.preco|float) }}</td>
+                    <td class="text-end">
+                        <div class="d-inline-flex gap-2">
+                            <a href="{{ url_for('produto.editar_produto', produto_id=produto.id) }}" class="btn btn-outline-primary btn-sm">Editar</a>
+                            <form method="post" action="{{ url_for('produto.excluir_produto', produto_id=produto.id) }}" onsubmit="return confirm('Excluir este produto?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Excluir</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">Nenhum produto encontrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if produtos.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center flex-wrap">
+        <li class="page-item {% if not produtos.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('produto.lista_produtos', page=produtos.prev_num, busca=busca) }}">Anterior</a>
+        </li>
+        {% for page_num in produtos.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == produtos.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('produto.lista_produtos', page=page_num, busca=busca) }}">{{ page_num }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not produtos.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('produto.lista_produtos', page=produtos.next_num, busca=busca) }}">Próxima</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
